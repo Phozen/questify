@@ -15,7 +15,7 @@
 
             @auth
                 <a href="{{ url('/dashboard') }}"
-                   class="pixel-btn bg-green-600 hover:bg-green-700 text-white py-3 text-xs">
+                   class="pixel-btn bg-green-600 hover:bg-green-700 text-white py-3 text-xs text-center">
                     🗺️ ENTER THE REALM
                 </a>
             @else

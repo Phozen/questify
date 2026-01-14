@@ -93,6 +93,13 @@
             image-rendering: -moz-crisp-edges;
             image-rendering: crisp-edges;
         }
+
+        .disabled-link {
+            pointer-events: none;
+            opacity: 0.4;
+            filter: grayscale(100%);
+        }
+
     </style>
 
     <style>
@@ -126,20 +133,20 @@
                 </div>
 
                 <!-- Hamburger (mobile) -->
-                <button id="menuToggle" class="md:hidden text-2xl text-yellow-400 hover:text-yellow-300">
+                <button id="menuToggle" class="md:hidden text-2xl text-gray-800 hover:text-gray-300">
                     ☰
                 </button>
 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center space-x-1 text-xs">
-                    <a href="{{ route('dashboard') }}" class="pixel-btn bg-blue-600 hover:bg-blue-700 text-white px-3 py-2">🏠 HOME</a>
-                    <a href="{{ route('tasks.index') }}" class="pixel-btn bg-green-600 hover:bg-green-700 text-white px-3 py-2">📋 QUESTS</a>
+                    <a href="{{ route('dashboard') }}" class="pixel-btn bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 {{ !$hasCharacter ? 'disabled-link' : '' }}">🏠 HOME</a>
+                    <a href="{{ route('tasks.index') }}" class="pixel-btn bg-green-600 hover:bg-green-700 text-white px-3 py-2 {{ !$hasCharacter ? 'disabled-link' : '' }}">📋 QUESTS</a>
                     <a href="{{ route('character.show') }}" class="pixel-btn bg-purple-600 hover:bg-purple-700 text-white px-3 py-2">🧙 HERO</a>
-                    <a href="{{ route('inventory.index') }}" class="pixel-btn bg-amber-600 hover:bg-amber-700 text-white px-3 py-2">🎒 BAG</a>
-                    <a href="{{ route('shop.index') }}" class="pixel-btn bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-2">🏪 SHOP</a>
-                    <a href="{{ route('leaderboard.index') }}" class="pixel-btn bg-red-600 hover:bg-red-700 text-white px-3 py-2">🏆 RANKS</a>
-                    <a href="{{ route('activity.history') }}" class="pixel-btn bg-pink-600 hover:bg-pink-700 text-white px-3 py-2">📜 ACTIVITY</a>
-                    <a href="{{ route('forum.index') }}" class="pixel-btn bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2">💬 FORUM</a>
+                    <a href="{{ route('inventory.index') }}" class="pixel-btn bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 {{ !$hasCharacter ? 'disabled-link' : '' }}">🎒 BAG</a>
+                    <a href="{{ route('shop.index') }}" class="pixel-btn bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-2 {{ !$hasCharacter ? 'disabled-link' : '' }}">🏪 SHOP</a>
+                    <a href="{{ route('leaderboard.index') }}" class="pixel-btn bg-red-600 hover:bg-red-700 text-white px-3 py-2 {{ !$hasCharacter ? 'disabled-link' : '' }}">🏆 RANKS</a>
+                    <a href="{{ route('activity.history') }}" class="pixel-btn bg-pink-600 hover:bg-pink-700 text-white px-3 py-2 {{ !$hasCharacter ? 'disabled-link' : '' }}">📜 ACTIVITY</a>
+                    <a href="{{ route('forum.index') }}" class="pixel-btn bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 {{ !$hasCharacter ? 'disabled-link' : '' }}">💬 FORUM</a>
                     <a href="{{ route('profile.edit') }}" class="pixel-btn bg-gray-600 hover:bg-gray-700 text-white px-3 py-2">⚙️ PROFILE</a>
 
                     
@@ -155,14 +162,14 @@
     <!-- MOBILE MENU -->
     <div id="mobileMenu" class="md:hidden hidden bg-black border-b-4 border-yellow-500">
         <div class="container mx-auto px-4 py-3 space-y-2 text-xs">
-            <a href="{{ route('dashboard') }}" class="block pixel-btn bg-blue-600 text-white px-3 py-2 text-center">🏠 HOME</a>
-            <a href="{{ route('tasks.index') }}" class="block pixel-btn bg-green-600 text-white px-3 py-2 text-center">📋 QUESTS</a>
+            <a href="{{ route('dashboard') }}" class="block pixel-btn bg-blue-600 text-white px-3 py-2 text-center {{ !$hasCharacter ? 'disabled-link' : '' }}">🏠 HOME</a>
+            <a href="{{ route('tasks.index') }}" class="block pixel-btn bg-green-600 text-white px-3 py-2 text-center {{ !$hasCharacter ? 'disabled-link' : '' }}">📋 QUESTS</a>
             <a href="{{ route('character.show') }}" class="block pixel-btn bg-purple-600 text-white px-3 py-2 text-center">🧙 HERO</a>
-            <a href="{{ route('inventory.index') }}" class="block pixel-btn bg-amber-600 text-white px-3 py-2 text-center">🎒 BAG</a>
-            <a href="{{ route('shop.index') }}" class="block pixel-btn bg-yellow-600 text-white px-3 py-2 text-center">🏪 SHOP</a>
-            <a href="{{ route('leaderboard.index') }}" class="block pixel-btn bg-red-600 text-white px-3 py-2 text-center">🏆 RANKS</a>
-            <a href="{{ route('activity.history') }}" class="block pixel-btn bg-pink-600 text-white px-3 py-2 text-center">📜 ACTIVITY</a>
-            <a href="{{ route('forum.index') }}" class="block pixel-btn bg-indigo-600 text-white px-3 py-2 text-center">💬 FORUM</a>
+            <a href="{{ route('inventory.index') }}" class="block pixel-btn bg-amber-600 text-white px-3 py-2 text-center {{ !$hasCharacter ? 'disabled-link' : '' }}">🎒 BAG</a>
+            <a href="{{ route('shop.index') }}" class="block pixel-btn bg-yellow-600 text-white px-3 py-2 text-center {{ !$hasCharacter ? 'disabled-link' : '' }}">🏪 SHOP</a>
+            <a href="{{ route('leaderboard.index') }}" class="block pixel-btn bg-red-600 text-white px-3 py-2 text-center {{ !$hasCharacter ? 'disabled-link' : '' }}">🏆 RANKS</a>
+            <a href="{{ route('activity.history') }}" class="block pixel-btn bg-pink-600 text-white px-3 py-2 text-center {{ !$hasCharacter ? 'disabled-link' : '' }}">📜 ACTIVITY</a>
+            <a href="{{ route('forum.index') }}" class="block pixel-btn bg-indigo-600 text-white px-3 py-2 text-center {{ !$hasCharacter ? 'disabled-link' : '' }}">💬 FORUM</a>
             <a href="{{ route('profile.edit') }}" class="block pixel-btn bg-gray-600 text-white px-3 py-2 text-center">⚙️ PROFILE</a>
 
             

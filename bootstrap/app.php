@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Register middleware aliases here
         $middleware->alias([
+            'require.character' => \App\Http\Middleware\RequireCharacter::class,
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
         ]);
     })
