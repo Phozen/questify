@@ -495,7 +495,7 @@ This project is developed for educational purposes as a Final Year Project. The 
 
 ## Author
 
-**[Your Name]**
+**Angelo Sugali Eddie**
 
 - GitHub: [@Phozen](https://github.com/Phozen)
 - Project Repository: <https://github.com/Phozen/test-app>
