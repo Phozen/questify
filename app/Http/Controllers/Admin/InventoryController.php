@@ -22,9 +22,15 @@ class InventoryController extends Controller
 
         $query = Inventory::with(['user', 'item']);
 
-        if ($userId) $query->where('user_id', $userId);
-        if ($itemId) $query->where('item_id', $itemId);
-        if ($type)   $query->whereHas('item', fn($q) => $q->where('type', $type));
+        if ($userId) {
+            $query->where('user_id', $userId);
+        }
+        if ($itemId) {
+            $query->where('item_id', $itemId);
+        }
+        if ($type) {
+            $query->whereHas('item', fn ($q) => $q->where('type', $type));
+        }
 
         $inventory = $query->orderBy('user_id')->paginate(20)->withQueryString();
 

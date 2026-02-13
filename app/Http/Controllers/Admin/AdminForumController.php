@@ -33,7 +33,7 @@ class AdminForumController extends Controller
         }
 
         $posts = $query->paginate(15);
-        
+
         return view('admin.forum.index', compact('posts', 'sort'));
     }
 

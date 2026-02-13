@@ -21,6 +21,6 @@ class RequireCharacter
                             ->with('error', 'Create a character first!');
         }
 
-    return $next($request);
+        return $next($request);
     }
 }

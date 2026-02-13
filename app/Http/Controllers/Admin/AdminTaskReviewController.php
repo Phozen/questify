@@ -99,7 +99,7 @@ class AdminTaskReviewController extends Controller
 
         // Apply penalty for rejected Hard task
         $hpLoss = 20; // Hard task penalty
-        
+
         $penaltyController = app(\App\Http\Controllers\PenaltyController::class);
         $penaltyController->apply(new Request([
             'hp_lost' => $hpLoss,
@@ -163,13 +163,13 @@ class AdminTaskReviewController extends Controller
         while ($character->exp >= $xpNeeded) {
             $character->exp -= $xpNeeded;
             $character->level += 1;
-            
+
             // Increase max HP when leveling up
             $maxHp = 100 + (($character->level - 1) * 10);
             $character->hp = min($character->hp + 10, $maxHp); // Heal 10 HP on level up
-            
+
             $character->save();
-            
+
             $xpNeeded = $character->level * 100;
         }
 

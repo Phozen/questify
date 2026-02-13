@@ -42,29 +42,29 @@ class InventoryController extends Controller
         switch ($item->type) {
 
             case 'hp_potion':
-            $healAmount = (int) $item->effect_value;
-            $maxHp = 100 + ($character->level - 1) * 10;
+                $healAmount = (int) $item->effect_value;
+                $maxHp = 100 + ($character->level - 1) * 10;
 
-            // Prevent wasting potion at full HP
-            if ($character->hp >= $maxHp) {
+                // Prevent wasting potion at full HP
+                if ($character->hp >= $maxHp) {
+                    return redirect()
+                        ->route('inventory.index')
+                        ->with('error', 'Your HP is already full!');
+                }
+
+                $newHp = min($maxHp, $character->hp + $healAmount);
+                $healed = $newHp - $character->hp;
+
+                $character->update(['hp' => $newHp]);
+                $inventory->decrement('quantity');
+
+                if ($inventory->quantity <= 0) {
+                    $inventory->delete();
+                }
+
                 return redirect()
                     ->route('inventory.index')
-                    ->with('error', 'Your HP is already full!');
-            }
-
-            $newHp = min($maxHp, $character->hp + $healAmount);
-            $healed = $newHp - $character->hp;
-
-            $character->update(['hp' => $newHp]);
-            $inventory->decrement('quantity');
-
-            if ($inventory->quantity <= 0) {
-                $inventory->delete();
-            }
-
-            return redirect()
-                ->route('inventory.index')
-                ->with('success', "Used {$item->name}! Restored {$healed} HP.");
+                    ->with('success', "Used {$item->name}! Restored {$healed} HP.");
 
 
             case 'xp_potion':
@@ -153,7 +153,9 @@ class InventoryController extends Controller
 
         return redirect()
             ->route('inventory.index')
-            ->with('success', $isEquipped
+            ->with(
+                'success',
+                $isEquipped
                 ? "{$inventory->item->name} equipped!"
                 : "{$inventory->item->name} unequipped."
             );

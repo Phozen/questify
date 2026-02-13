@@ -11,11 +11,13 @@ class Item extends Model
 
     protected $fillable = ['name', 'type', 'effect_value', 'effect_description', 'description', 'icon'];
 
-    public function inventories() {
+    public function inventories()
+    {
         return $this->hasMany(Inventory::class);
     }
 
-    public function shopItem() {
+    public function shopItem()
+    {
         return $this->hasOne(ShopItem::class);
     }
 }

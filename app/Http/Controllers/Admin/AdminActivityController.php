@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\RewardLog;
-use App\Models\PenaltyLog;
-use App\Models\User;
 use App\Models\Category;
+use App\Models\PenaltyLog;
+use App\Models\RewardLog;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -14,28 +14,35 @@ class AdminActivityController extends Controller
 {
     public function index(Request $request)
     {
-        $queryType   = $request->query('type', 'all');   // all | reward | penalty
-        $userId      = $request->query('user_id');
-        $categoryId  = $request->query('category_id');   // << NEW
-        $dateFrom    = $request->query('date_from');
-        $dateTo      = $request->query('date_to');
+        $queryType  = $request->query('type', 'all'); // all | reward | penalty
+        $userId     = $request->query('user_id');
+        $categoryId = $request->query('category_id'); // new: category filter
+        $dateFrom   = $request->query('date_from');
+        $dateTo     = $request->query('date_to');
 
-        /* ---------------------------------------------
-         | REWARD LOGS
-         |----------------------------------------------*/
+        // ---------------------------------------------
+        // Reward logs
+        // ---------------------------------------------
         $rewardQuery = RewardLog::with(['user', 'task.category', 'item']);
 
-        if ($userId) $rewardQuery->where('user_id', $userId);
+        if ($userId) {
+            $rewardQuery->where('user_id', $userId);
+        }
 
-        // CATEGORY FILTER → join task → category
+        // Category filter: join through task to category
         if ($categoryId) {
             $rewardQuery->whereHas('task', function ($q) use ($categoryId) {
                 $q->where('category_id', $categoryId);
             });
         }
 
-        if ($dateFrom) $rewardQuery->whereDate('created_at', '>=', $dateFrom);
-        if ($dateTo)   $rewardQuery->whereDate('created_at', '<=', $dateTo);
+        if ($dateFrom) {
+            $rewardQuery->whereDate('created_at', '>=', $dateFrom);
+        }
+
+        if ($dateTo) {
+            $rewardQuery->whereDate('created_at', '<=', $dateTo);
+        }
 
         $rewardLogs = $rewardQuery->get()->map(function ($r) {
             return (object) [
@@ -51,22 +58,28 @@ class AdminActivityController extends Controller
             ];
         });
 
-        /* ---------------------------------------------
-         | PENALTY LOGS
-         |----------------------------------------------*/
+        // ---------------------------------------------
+        // Penalty logs
+        // ---------------------------------------------
         $penaltyQuery = PenaltyLog::with(['user', 'task.category']);
 
-        if ($userId) $penaltyQuery->where('user_id', $userId);
+        if ($userId) {
+            $penaltyQuery->where('user_id', $userId);
+        }
 
-        // CATEGORY FILTER
         if ($categoryId) {
             $penaltyQuery->whereHas('task', function ($q) use ($categoryId) {
                 $q->where('category_id', $categoryId);
             });
         }
 
-        if ($dateFrom) $penaltyQuery->whereDate('created_at', '>=', $dateFrom);
-        if ($dateTo)   $penaltyQuery->whereDate('created_at', '<=', $dateTo);
+        if ($dateFrom) {
+            $penaltyQuery->whereDate('created_at', '>=', $dateFrom);
+        }
+
+        if ($dateTo) {
+            $penaltyQuery->whereDate('created_at', '<=', $dateTo);
+        }
 
         $penaltyLogs = $penaltyQuery->get()->map(function ($p) {
             return (object) [
@@ -80,36 +93,44 @@ class AdminActivityController extends Controller
         });
 
         // Type filter
-        if ($queryType === 'reward') $penaltyLogs = collect([]);
-        if ($queryType === 'penalty') $rewardLogs = collect([]);
+        if ($queryType === 'reward') {
+            $penaltyLogs = collect([]);
+        }
 
-        /* ---------------------------------------------
-         | MERGE + SORT + PAGINATE
-         |----------------------------------------------*/
+        if ($queryType === 'penalty') {
+            $rewardLogs = collect([]);
+        }
+
+        // ---------------------------------------------
+        // Merge, sort and paginate
+        // ---------------------------------------------
         $combined = $rewardLogs
             ->concat($penaltyLogs)
-            ->sortByDesc(fn($e) => $e->created_at)
+            ->sortByDesc(fn ($e) => $e->created_at)
             ->values();
 
         $perPage = 15;
-        $page = $request->query('page', 1);
+        $page    = $request->query('page', 1);
 
         $paginator = new LengthAwarePaginator(
             $combined->slice(($page - 1) * $perPage, $perPage)->all(),
             $combined->count(),
             $perPage,
             $page,
-            ['path' => $request->url(), 'query' => $request->query()]
+            [
+                'path'  => $request->url(),
+                'query' => $request->query(),
+            ]
         );
 
         return view('admin.activity.index', [
             'activities' => $paginator,
             'users'      => User::orderBy('name')->get(),
-            'categories' => Category::orderBy('name')->get(), // <-- NEW
-            'filters' => [
+            'categories' => Category::orderBy('name')->get(),
+            'filters'    => [
                 'type'        => $queryType,
                 'user_id'     => $userId,
-                'category_id' => $categoryId,             // <-- NEW
+                'category_id' => $categoryId,
                 'date_from'   => $dateFrom,
                 'date_to'     => $dateTo,
             ],
@@ -118,9 +139,18 @@ class AdminActivityController extends Controller
 
     private function rewardType($r)
     {
-        if ($r->item) return 'item';
-        if ($r->exp_gained > 0 && $r->coins_gained == 0) return 'xp';
-        if ($r->coins_gained > 0 && $r->exp_gained == 0) return 'coins';
+        if ($r->item) {
+            return 'item';
+        }
+
+        if ($r->exp_gained > 0 && $r->coins_gained == 0) {
+            return 'xp';
+        }
+
+        if ($r->coins_gained > 0 && $r->exp_gained == 0) {
+            return 'coins';
+        }
+
         return 'mixed';
     }
 }

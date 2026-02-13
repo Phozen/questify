@@ -287,13 +287,13 @@ class TaskController extends Controller
         while ($character->exp >= $xpNeeded) {
             $character->exp -= $xpNeeded;
             $character->level += 1;
-            
+
             // Increase max HP when leveling up
             $maxHp = 100 + (($character->level - 1) * 10);
             $character->hp = min($character->hp + 10, $maxHp); // Heal 10 HP on level up
-            
+
             $character->save();
-            
+
             $xpNeeded = $character->level * 100;
         }
 

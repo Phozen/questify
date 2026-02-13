@@ -24,19 +24,23 @@ class Task extends Model
         'reviewed_at',
     ];
 
-    public function user() {
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 
-    public function category() {
+    public function category()
+    {
         return $this->belongsTo(Category::class);
     }
 
-    public function rewardLogs() {
+    public function rewardLogs()
+    {
         return $this->hasMany(RewardLog::class);
     }
 
-    public function penaltyLogs() {
+    public function penaltyLogs()
+    {
         return $this->hasMany(PenaltyLog::class);
     }
 }

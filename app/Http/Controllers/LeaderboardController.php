@@ -6,7 +6,7 @@ use App\Models\Character;
 
 class LeaderboardController extends Controller
 {
-        public function index()
+    public function index()
     {
         $characters = Character::with('user')
             ->orderBy('level', 'DESC')

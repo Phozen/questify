@@ -24,7 +24,7 @@ class RewardLogController extends Controller
             ->orderBy('created_at', 'desc');
 
         // Type filter
-        $type = $request->query('type', 'all');
+        $type     = $request->query('type', 'all');
         if ($type === 'xp') {
             $query->where('exp_gained', '>', 0);
         } elseif ($type === 'coins') {
@@ -35,7 +35,7 @@ class RewardLogController extends Controller
 
         // Date filters
         $dateFrom = $request->query('date_from');
-        $dateTo = $request->query('date_to');
+        $dateTo   = $request->query('date_to');
 
         if ($dateFrom) {
             $query->whereDate('created_at', '>=', $dateFrom);
@@ -45,7 +45,7 @@ class RewardLogController extends Controller
         }
 
         $perPage = 10;
-        $logs = $query->paginate($perPage)->withQueryString();
+        $logs    = $query->paginate($perPage)->withQueryString();
 
         // Build summary totals for the current filtered set (optional, small overhead)
         $summaryQuery = RewardLog::where('user_id', $userId);
@@ -56,22 +56,27 @@ class RewardLogController extends Controller
         } elseif ($type === 'item') {
             $summaryQuery->whereNotNull('item_dropped');
         }
-        if ($dateFrom) $summaryQuery->whereDate('created_at', '>=', $dateFrom);
-        if ($dateTo) $summaryQuery->whereDate('created_at', '<=', $dateTo);
+
+        if ($dateFrom) {
+            $summaryQuery->whereDate('created_at', '>=', $dateFrom);
+        }
+        if ($dateTo) {
+            $summaryQuery->whereDate('created_at', '<=', $dateTo);
+        }
 
         $summary = [
-            'total_xp' => $summaryQuery->sum('exp_gained'),
+            'total_xp'    => $summaryQuery->sum('exp_gained'),
             'total_coins' => $summaryQuery->sum('coins_gained'),
             'total_items' => $summaryQuery->whereNotNull('item_dropped')->count(),
         ];
 
         return view('questify.reward_logs', [
-            'logs' => $logs,
-            'summary' => $summary,
-            'filters' => [
-                'type' => $type,
+            'logs'     => $logs,
+            'summary'  => $summary,
+            'filters'  => [
+                'type'      => $type,
                 'date_from' => $dateFrom,
-                'date_to' => $dateTo,
+                'date_to'   => $dateTo,
             ],
         ]);
     }

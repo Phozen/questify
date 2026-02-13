@@ -15,15 +15,13 @@ class ActivityController extends Controller
     {
         $userId = Auth::id();
 
-        // --- FILTERS ---
-        $type = $request->query('type', 'all'); // all | reward | penalty
-        $category = $request->query('category', 'all'); // all | habit | daily | todo
+        // --- Filters ---------------------------------------------------
+        $type     = $request->query('type', 'all');      // all | reward | penalty
+        $category = $request->query('category', 'all');  // all | habit | daily | todo
         $dateFrom = $request->query('date_from');
-        $dateTo = $request->query('date_to');
+        $dateTo   = $request->query('date_to');
 
-        /* ------------------------------------------
-         | Fetch Reward Logs
-         |------------------------------------------ */
+        /* Fetch Reward Logs ------------------------------------------------ */
         $rewardQuery = RewardLog::with(['task.category', 'item'])
             ->where('user_id', $userId);
 
@@ -34,30 +32,32 @@ class ActivityController extends Controller
             });
         }
 
-        if ($dateFrom) $rewardQuery->whereDate('created_at', '>=', $dateFrom);
-        if ($dateTo)   $rewardQuery->whereDate('created_at', '<=', $dateTo);
+        if ($dateFrom) {
+            $rewardQuery->whereDate('created_at', '>=', $dateFrom);
+        }
+        if ($dateTo) {
+            $rewardQuery->whereDate('created_at', '<=', $dateTo);
+        }
 
-        // If filter: type = penalty → remove rewards
+        // If filter = penalty, omit rewards
         if ($type === 'penalty') {
             $rewardLogs = collect([]);
         } else {
             $rewardLogs = $rewardQuery->get()->map(function ($r) {
                 return (object) [
-                    'id' => 'reward-' . $r->id,
-                    'type' => 'reward',
-                    'subtype' => $this->rewardType($r),
-                    'exp' => $r->exp_gained,
-                    'coins' => $r->coins_gained,
-                    'item' => $r->item,
-                    'task' => $r->task,
+                    'id'         => 'reward-' . $r->id,
+                    'type'       => 'reward',
+                    'subtype'    => $this->rewardType($r),
+                    'exp'        => $r->exp_gained,
+                    'coins'      => $r->coins_gained,
+                    'item'       => $r->item,
+                    'task'       => $r->task,
                     'created_at' => $r->created_at,
                 ];
             });
         }
 
-        /* ------------------------------------------
-         | Fetch Penalty Logs
-         |------------------------------------------ */
+        /* Fetch Penalty Logs ------------------------------------------------ */
         $penaltyQuery = PenaltyLog::with(['task.category'])
             ->where('user_id', $userId);
 
@@ -67,37 +67,37 @@ class ActivityController extends Controller
             });
         }
 
-        if ($dateFrom) $penaltyQuery->whereDate('created_at', '>=', $dateFrom);
-        if ($dateTo)   $penaltyQuery->whereDate('created_at', '<=', $dateTo);
+        if ($dateFrom) {
+            $penaltyQuery->whereDate('created_at', '>=', $dateFrom);
+        }
+        if ($dateTo) {
+            $penaltyQuery->whereDate('created_at', '<=', $dateTo);
+        }
 
-        // If filter: type = reward → remove penalties
+        // If filter = reward, omit penalties
         if ($type === 'reward') {
             $penaltyLogs = collect([]);
         } else {
             $penaltyLogs = $penaltyQuery->get()->map(function ($p) {
                 return (object) [
-                    'id' => 'penalty-' . $p->id,
-                    'type' => 'penalty',
-                    'hp_lost' => $p->hp_lost,
-                    'task' => $p->task,
+                    'id'         => 'penalty-' . $p->id,
+                    'type'       => 'penalty',
+                    'hp_lost'    => $p->hp_lost,
+                    'task'       => $p->task,
                     'created_at' => $p->created_at,
                 ];
             });
         }
 
-        /* ------------------------------------------
-         | Merge & Sort
-         |------------------------------------------ */
+        /* Merge & Sort ----------------------------------------------------- */
         $combined = $rewardLogs->concat($penaltyLogs)
             ->sortByDesc(fn ($e) => $e->created_at)
             ->values();
 
-        /* ------------------------------------------
-         | Manual Pagination
-         |------------------------------------------ */
+        /* Manual Pagination ------------------------------------------------ */
         $perPage = 10;
-        $page = (int)$request->query('page', 1);
-        $total = $combined->count();
+        $page    = (int) $request->query('page', 1);
+        $total   = $combined->count();
 
         $pageItems = $combined->slice(($page - 1) * $perPage, $perPage)->all();
 
@@ -111,22 +111,22 @@ class ActivityController extends Controller
 
         return view('questify.activity', [
             'activities' => $paginator,
-            'filters' => [
-                'type' => $type,
-                'category' => $category,
+            'filters'    => [
+                'type'      => $type,
+                'category'  => $category,
                 'date_from' => $dateFrom,
-                'date_to' => $dateTo,
+                'date_to'   => $dateTo,
             ],
         ]);
     }
 
     private function rewardType($r)
     {
-        $hasItem  = $r->item_dropped !== null;
-        $hasXp    = $r->exp_gained > 0;
-        $hasCoins = $r->coins_gained > 0;
+        $hasItem   = $r->item_dropped !== null;
+        $hasXp     = $r->exp_gained   > 0;
+        $hasCoins  = $r->coins_gained > 0;
 
-        // Mixed covers 2 or more reward types
+        // Mixed covers two or more reward types
         if (($hasItem + $hasXp + $hasCoins) > 1) {
             return 'mixed';
         }
@@ -144,9 +144,8 @@ class ActivityController extends Controller
         return match ($cat) {
             'habit' => 1,
             'daily' => 2,
-            'todo' => 3,
+            'todo'  => 3,
             default => null,
         };
     }
 }
-

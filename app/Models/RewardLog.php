@@ -17,15 +17,18 @@ class RewardLog extends Model
         'item_dropped'
     ];
 
-    public function user() {
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 
-    public function task() {
+    public function task()
+    {
         return $this->belongsTo(Task::class);
     }
 
-    public function item() {
+    public function item()
+    {
         return $this->belongsTo(Item::class, 'item_dropped');
     }
 }

@@ -19,8 +19,8 @@ class ShopItem extends Model
         'is_active' => 'boolean'
     ];
 
-    public function item() {
+    public function item()
+    {
         return $this->belongsTo(Item::class);
     }
 }
-

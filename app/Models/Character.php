@@ -25,7 +25,8 @@ class Character extends Model
         return $this->belongsTo(Item::class, 'equipped_cosmetic_id');
     }
 
-    public function user() {
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 }

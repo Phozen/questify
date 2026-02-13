@@ -13,11 +13,13 @@ class PenaltyLog extends Model
         'user_id', 'task_id', 'hp_lost'
     ];
 
-    public function user() {
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 
-    public function task() {
+    public function task()
+    {
         return $this->belongsTo(Task::class);
     }
 }

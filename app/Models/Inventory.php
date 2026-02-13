@@ -11,11 +11,13 @@ class Inventory extends Model
 
     protected $fillable = ['user_id', 'item_id', 'quantity', 'is_equipped'];
 
-    public function user() {
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 
-    public function item() {
+    public function item()
+    {
         return $this->belongsTo(Item::class);
     }
 }
