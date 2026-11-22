@@ -76,8 +76,8 @@ Ensure you have the following installed:
 1. **Clone the repository**
    
    ```bash
-   git clone https://github.com/Phozen/test-app.git
-   cd test-app
+   git clone https://github.com/Phozen/questify.git
+   cd questify
    ```
 1. **Install PHP dependencies**
    
@@ -352,7 +352,7 @@ php artisan test --coverage
 ## Project Structure
 
 ```
-test-app/
+questify/
 ├── app/
 │   ├── Http/
 │   │   ├── Controllers/          # Request handlers
@@ -498,7 +498,7 @@ This project is developed for educational purposes as a Final Year Project. The 
 **Angelo Sugali Eddie**
 
 - GitHub: [@Phozen](https://github.com/Phozen)
-- Project Repository: <https://github.com/Phozen/test-app>
+- Project Repository: <https://github.com/Phozen/questify>
 
 -----
 
