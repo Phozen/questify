@@ -11,6 +11,14 @@ Questify turns everyday tasks into RPG quests. Finish a task to earn experience 
 
 **Final year project by Angelo Sugali Eddie** · Universiti Malaysia Sabah · Bachelor of Computer Science with Honours (Software Engineering)
 
+## Screenshots
+
+![Adventure HQ dashboard showing an active gym quest, character health, experience and coins](docs/screenshots/dashboard.jpg)
+
+| Create a quest | Buy a potion | Equip a cosmetic | View character stats |
+| :---: | :---: | :---: | :---: |
+| ![Quest Board form with difficulty, category and due date](docs/screenshots/quest-board.png) | ![Item Shop offering a small health potion for 10 coins](docs/screenshots/shop.jpg) | ![Bag showing the equipped Golden Crown and a Top Hat](docs/screenshots/inventory.png) | ![Level 20 hero wearing the Golden Crown](docs/screenshots/hero.jpg) |
+
 ## How a quest works
 
 Suppose you want to finish a draft of your project report by Friday. Create a quest, choose a category, set Friday as the due date and pick a difficulty. Difficulty determines both the reward and how you claim it.
