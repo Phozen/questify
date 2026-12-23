@@ -13,11 +13,21 @@ Questify turns everyday tasks into RPG quests. Finish a task to earn experience 
 
 ## Screenshots
 
+### Player view
+
 ![Adventure HQ dashboard showing an active gym quest, character health, experience and coins](docs/screenshots/dashboard.jpg)
 
 | Create a quest | Buy a potion | Equip a cosmetic | View character stats |
 | :---: | :---: | :---: | :---: |
 | ![Quest Board form with difficulty, category and due date](docs/screenshots/quest-board.png) | ![Item Shop offering a small health potion for 10 coins](docs/screenshots/shop.jpg) | ![Bag showing the equipped Golden Crown and a Top Hat](docs/screenshots/inventory.png) | ![Level 20 hero wearing the Golden Crown](docs/screenshots/hero.jpg) |
+
+### Admin panel
+
+![Desktop Task Review Panel listing submitted quests, their completion status and approval decisions](docs/screenshots/admin-task-review.png)
+
+| Dashboard | Manage items | Edit categories | Filter activity logs |
+| :---: | :---: | :---: | :---: |
+| ![Admin dashboard with links to task approval and management tools](docs/screenshots/admin-dashboard.png) | ![Item editor listing health and experience potions](docs/screenshots/admin-items.png) | ![Category controls for Habit, Daily and To-Do quests](docs/screenshots/admin-categories.png) | ![Reward history with filters for type, user, category and date range](docs/screenshots/admin-activity.png) |
 
 ## How a quest works
 
