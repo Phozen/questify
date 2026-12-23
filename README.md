@@ -1,13 +1,6 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo">
-</p>
+# Questify
 
-<h1 align="center">Questify 🎮⚔️</h1>
-
-<p align="center">
-  <strong>A Gamified Task Management System</strong><br>
-  Transform your productivity into an RPG adventure!
-</p>
+Questify turns everyday tasks into RPG quests. Finish a task to earn experience and coins, spend coins on items for your character, and see how you rank on the leaderboard. Failed quests cost health points (HP).
 
 <p align="center">
 <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-12-FF2D20?style=flat&logo=laravel&logoColor=white" alt="Laravel"></a>
@@ -16,489 +9,105 @@
 <a href="https://www.mysql.com"><img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat&logo=mysql&logoColor=white" alt="MySQL"></a>
 </p>
 
------
+**Final year project by Angelo Sugali Eddie** · Universiti Malaysia Sabah · Bachelor of Computer Science with Honours (Software Engineering)
 
-## About Questify
+## How a quest works
 
-Questify is a web-based task management application that combines productivity tools with RPG game mechanics. Users create characters, complete tasks to earn experience points and coins, level up their avatars, purchase items from a virtual shop, and engage with a community forum.
+Suppose you want to finish a draft of your project report by Friday. Create a quest, choose a category, set Friday as the due date and pick a difficulty. Difficulty determines both the reward and how you claim it.
 
-This project was developed as a **Final Year Project** for a Bachelor’s Degree in Software Engineering, demonstrating full-stack web development skills using Laravel and modern web technologies.
+| Difficulty | XP earned | Coins earned | HP lost on failure | How to finish |
+| --- | ---: | ---: | ---: | --- |
+| Easy | 10 | 5 | 5 | Mark complete |
+| Medium | 25 | 10 | 10 | Mark complete |
+| Hard | 50 | 20 | 20 | Submit proof for an administrator to approve |
 
-### Key Features
+For a Hard quest, you can submit a JPG, PNG or PDF up to 5 MB. Approval grants the reward. Rejection costs 20 HP. Questify stores proof files on Laravel’s public disk, so use non-sensitive examples.
 
-- **🧙 Character System** - Create and customize your RPG character with unique sprites
-- **📋 Quest Management** - Organize tasks by difficulty (Easy, Medium, Hard)
-- **⭐ Gamification** - Earn XP, level up, and collect coins for completing tasks
-- **🏪 Virtual Shop** - Purchase items and cosmetics with earned coins
-- **🎒 Inventory System** - Manage and use collected items
-- **💀 Penalty System** - HP loss for failed or overdue tasks
-- **👑 Admin Panel** - Task review system, user management, shop administration
-- **💬 Community Forum** - Create posts, comment, and interact with other users
-- **🏆 Leaderboard** - Compete with other users based on level and experience
+### Character progression
 
------
+- **Level up** by earning XP. Level 1 takes 100 XP to complete, level 2 takes 200 XP, and the threshold increases by 100 XP per level.
+- **Collect items** through random quest drops or by spending coins in the shop. Open your bag to use a healing potion or equip a cosmetic.
+- **Compare progress** on the leaderboard, which ranks characters by level and breaks ties using XP. The forum supports posts, comments and likes.
 
-## Technology Stack
+Administrators review proof submissions, manage users and characters, maintain categories and shop items, and inspect reward and penalty logs.
 
-### Backend
+## Project evaluation
 
-- **[Laravel 12](https://laravel.com)** - PHP framework for backend logic and routing
-- **[PHP 8.2+](https://www.php.net)** - Server-side programming language
-- **[MySQL](https://www.mysql.com)** - Relational database management system
-- **[Eloquent ORM](https://laravel.com/docs/eloquent)** - Database abstraction and relationship handling
-- **[Laravel Breeze](https://laravel.com/docs/starter-kits#laravel-breeze)** - Authentication scaffolding
+The thesis *Questify: Gamification of Task Management for Daily Productivity* explored whether RPG mechanics could make routine tasks more engaging.
 
-### Frontend
+In a simulated session, **all five participants aged 18–25 completed all eight user tasks without assistance**. The tasks included creating and completing quests, failing a daily task, buying and using an item, and posting in the forum. The evaluator tested administrator workflows separately.
 
-- **[Blade](https://laravel.com/docs/blade)** - Laravel’s templating engine with template inheritance
-- **[Tailwind CSS](https://tailwindcss.com)** - Utility-first CSS framework with custom pixel art theme
-- **[Alpine.js](https://alpinejs.dev)** - Lightweight JavaScript framework for interactivity
-- **[Vite](https://vitejs.dev)** - Modern frontend build tool with hot module replacement
+Participants highlighted clear navigation and the immediate feedback from XP and coins. They also suggested improving the layout on smaller screens. The study assessed usability during a short session. Long-term effects on productivity and habit formation remain open questions.
 
------
+## Run locally
 
-## Getting Started
+Use PHP 8.2 or later with the MySQL extension, Composer, MySQL 8, and Node.js with npm compatible with Vite 7.
 
-Follow these steps to set up the project locally.
-
-### Prerequisites
-
-Ensure you have the following installed:
-
-- PHP 8.2 or higher
-- Composer
-- Node.js and NPM
-- MySQL 8.0 or higher
-- XAMPP (or any Apache + MySQL environment)
-
-### Installation
-
-1. **Clone the repository**
-   
-   ```bash
-   git clone https://github.com/Phozen/questify.git
-   cd questify
-   ```
-1. **Install PHP dependencies**
-   
-   ```bash
-   composer install
-   ```
-1. **Install JavaScript dependencies**
-   
-   ```bash
-   npm install
-   ```
-1. **Create environment file**
-   
-   ```bash
-   cp .env.example .env
-   ```
-1. **Generate application key**
-   
-   ```bash
-   php artisan key:generate
-   ```
-1. **Configure database**
-   
-   Open the `.env` file and update the database credentials:
-   
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=test-app
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-1. **Create the database**
-   
-   Create a new database in phpMyAdmin or MySQL:
-   
-   ```sql
-   CREATE DATABASE `test-app`;
-   ```
-1. **Run database migrations**
-   
-   ```bash
-   php artisan migrate
-   ```
-1. **Seed the database (optional)**
-   
-   ```bash
-   php artisan db:seed
-   ```
-1. **Build frontend assets**
-   
-   ```bash
-   npm run build
-   ```
-1. **Start the development server**
-   
-   Open two terminal windows:
-   
-   Terminal 1 (Laravel):
-   
-   ```bash
-   php artisan serve
-   ```
-   
-   Terminal 2 (Vite - for hot reload):
-   
-   ```bash
-   npm run dev
-   ```
-1. **Access the application**
-   
-   Open your browser and navigate to:
-   
-   ```
-   http://127.0.0.1:8000
-   ```
-
------
-
-## Usage Guide
-
-### Creating Your Account
-
-1. Navigate to the application homepage
-1. Click on “Register”
-1. Fill in your name, email, and password
-1. Submit the registration form
-
-### Setting Up Your Character
-
-1. After registration, you’ll be prompted to create a character
-1. Enter your character’s name
-1. Select a sprite emoji (🧙, 🧝, 🧛, etc.)
-1. Your character starts at Level 1 with 100 HP and 0 coins
-
-### Managing Tasks (Quests)
-
-**Creating a Task:**
-
-1. Navigate to the “Quests” page
-1. Click “Create New Quest”
-1. Fill in the task details:
-- Title
-- Description (optional)
-- Difficulty (Easy, Medium, Hard)
-- Category (Work, Personal, Academic, etc.)
-- Due Date (optional)
-1. Click “Create Quest”
-
-**Completing Tasks:**
-
-- **Easy/Medium Tasks:** Click the “Complete” button to instantly complete the task and receive rewards
-- **Hard Tasks:** Click “Submit Proof” to upload evidence (image or PDF), then wait for admin approval
-
-**Rewards by Difficulty:**
-
-- 🗡️ **Easy:** 10 XP, 5 Coins
-- ⚔️ **Medium:** 25 XP, 10 Coins
-- 💀 **Hard:** 50 XP, 20 Coins (requires admin review)
-
-### Leveling Up
-
-- Complete tasks to earn experience points (XP)
-- Each level requires: `current level × 100 XP`
-  - Level 1 → 2: 100 XP
-  - Level 2 → 3: 200 XP
-  - Level 3 → 4: 300 XP
-- Leveling up increases max HP and partially heals your character
-
-### Shopping System
-
-1. Navigate to the “Shop” page
-1. Browse available items
-1. Click “Buy” to purchase items using your coins
-1. Purchased items are added to your inventory
-
-### Inventory & Items
-
-1. Go to the “Bag” (Inventory) page
-1. View all your owned items
-1. **Use Items:** Click “Use” on consumable items (healing potions restore HP)
-1. **Equip Cosmetics:** Click “Equip” to display cosmetic items on your character
-
-### Admin Features
-
-If you’re an admin (`is_admin = true` in the database), you can access:
-
-- **Admin Dashboard:** View statistics and manage the system
-- **Task Review:** Approve or reject hard task submissions
-- **User Management:** View, edit, or delete user accounts
-- **Shop Management:** Add, edit, or remove shop items
-- **Item Management:** Create new items with different effects
-- **Category Management:** Manage task categories
-- **Activity Logs:** View all rewards and penalties
-
------
-
-## Architecture Overview
-
-### MVC Pattern
-
-Questify follows the Model-View-Controller (MVC) architectural pattern:
-
-```
-Request → Route → Middleware → Controller → Model → Database
-                                    ↓
-                                  View → Response
-```
-
-- **Models:** Represent database tables (User, Task, Character, etc.)
-- **Views:** Blade templates that render HTML
-- **Controllers:** Handle business logic and coordinate between models and views
-
-### Database Schema
-
-**Core Tables:**
-
-- `users` - User authentication and account information
-- `characters` - User game characters (one-to-one with users)
-- `tasks` - Task/quest management
-- `categories` - Task organization (Work, Personal, etc.)
-- `items` - In-game items (consumables and cosmetics)
-- `inventories` - User item ownership (many-to-many bridge)
-- `shop_items` - Shop inventory and pricing
-- `reward_logs` - Audit trail of earned rewards
-- `penalty_logs` - Audit trail of HP losses
-- `forum_posts`, `forum_comments`, `forum_likes` - Community features
-
-### Relationships
-
-- User **has one** Character
-- User **has many** Tasks
-- User **has many** Inventories
-- Task **belongs to** User
-- Task **belongs to** Category
-- Inventory **belongs to** User and Item (many-to-many)
-
------
-
-## Security Features
-
-Questify implements multiple layers of security:
-
-- ✅ **Password Hashing** - Bcrypt algorithm with cost factor 12
-- ✅ **CSRF Protection** - Token validation on all state-changing requests
-- ✅ **SQL Injection Prevention** - Parameterized queries via Eloquent ORM
-- ✅ **Rate Limiting** - Maximum 5 failed login attempts before lockout
-- ✅ **Session Security** - HTTP-only cookies and session regeneration
-- ✅ **Authorization Checks** - Middleware and controller-level verification
-- ✅ **File Upload Validation** - Type and size restrictions on task proofs
-- ✅ **Mass Assignment Protection** - Fillable arrays in models
-
------
-
-## Development Commands
-
-### Database
+### 1. Prepare the application
 
 ```bash
-# Run migrations
-php artisan migrate
-
-# Rollback last migration
-php artisan migrate:rollback
-
-# Fresh migration (drop all tables and re-migrate)
-php artisan migrate:fresh
-
-# Seed database
-php artisan db:seed
+git clone https://github.com/Phozen/questify.git
+cd questify
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 ```
 
-### Cache Management
+In PowerShell, use `Copy-Item .env.example .env` for the copy step.
 
-```bash
-# Clear application cache
-php artisan cache:clear
+### 2. Configure MySQL
 
-# Clear configuration cache
-php artisan config:clear
+Create an empty local database in MySQL.
 
-# Clear view cache
-php artisan view:clear
-
-# Clear all caches
-php artisan optimize:clear
+```sql
+CREATE DATABASE questify;
 ```
 
-### Frontend
+Set the following values in `.env` and supply your local MySQL username and password in `DB_USERNAME` and `DB_PASSWORD`. Keep `.env` out of version control.
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=questify
+```
+
+### 3. Load the starting data and launch
+
+Run these commands from the project directory. The [database seeder](database/seeders/DatabaseSeeder.php) populates the categories required for quest creation, along with items and shop listings.
 
 ```bash
-# Development mode with hot reload
-npm run dev
-
-# Production build
+php artisan migrate --seed
+php artisan storage:link
 npm run build
+php artisan serve
 ```
 
-### Testing
+Open [Questify locally](http://127.0.0.1:8000), register and create a character. For live frontend updates, run `npm run dev` in a second terminal.
 
-```bash
-# Run tests
-php artisan test
+## Explore the implementation
 
-# Run tests with coverage
-php artisan test --coverage
-```
+Questify uses Laravel 12 and Eloquent with MySQL. Blade renders the pages, Tailwind CSS styles the pixel-art interface, and Alpine.js handles interactive elements. Vite bundles the frontend assets.
 
------
+| Start here | What to look for |
+| --- | --- |
+| [Web routes](routes/web.php) | Dashboard queries, character requirements and admin routes |
+| [Task controller](app/Http/Controllers/TaskController.php) | Quest creation, rewards, overdue penalties and proof uploads |
+| [Admin review controller](app/Http/Controllers/Admin/AdminTaskReviewController.php) | Approval and rejection of Hard quests |
+| [Leaderboard controller](app/Http/Controllers/LeaderboardController.php) | Character ranking by level and XP |
+| [Models](app/Models) and [migrations](database/migrations) | Relationships and database schema |
+| [Blade views](resources/views) | Player and administrator interfaces |
 
-## Project Structure
+For automated tests, configure a separate testing database before running `php artisan test`.
 
-```
-questify/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/          # Request handlers
-│   │   │   ├── Admin/            # Admin controllers
-│   │   │   ├── Auth/             # Authentication controllers
-│   │   │   └── ...               # Feature controllers
-│   │   ├── Middleware/           # Custom middleware
-│   │   └── Requests/             # Form request validation
-│   ├── Models/                   # Eloquent models
-│   └── Providers/                # Service providers
-├── config/                       # Configuration files
-├── database/
-│   ├── migrations/               # Database schema definitions
-│   └── seeders/                  # Database seeders
-├── public/                       # Public assets
-├── resources/
-│   ├── css/                      # Stylesheets
-│   ├── js/                       # JavaScript files
-│   └── views/                    # Blade templates
-│       ├── admin/                # Admin views
-│       ├── auth/                 # Authentication views
-│       ├── layouts/              # Layout templates
-│       └── questify/             # Main application views
-├── routes/
-│   ├── web.php                   # Web routes
-│   └── auth.php                  # Authentication routes
-└── storage/                      # File storage and logs
-```
+## Future work
 
------
-
-## Roadmap
-
-Future enhancements planned for Questify:
-
-- [ ] Real-time notifications using Laravel Echo and Pusher
-- [ ] RESTful API for mobile application integration
-- [ ] Advanced analytics dashboard with charts
-- [ ] Social features (friend system, guilds, team challenges)
-- [ ] Achievement and badge system
-- [ ] Daily login streak rewards
-- [ ] Background job processing with queues
-- [ ] Redis caching layer for improved performance
-- [ ] Automated deployment pipeline (CI/CD)
-
------
-
-## Troubleshooting
-
-### Database Connection Error
-
-**Problem:** Cannot connect to database
-
-**Solution:**
-
-1. Ensure XAMPP MySQL is running
-1. Verify database credentials in `.env` file
-1. Confirm database `test-app` exists in phpMyAdmin
-
-### Assets Not Loading
-
-**Problem:** CSS/JavaScript not working
-
-**Solution:**
-
-1. Run `npm run build` to compile assets
-1. Clear browser cache (Ctrl+F5 or Cmd+Shift+R)
-1. Run `php artisan config:clear`
-1. Check if Vite dev server is running (`npm run dev`)
-
-### Session Errors
-
-**Problem:** Session-related errors or login issues
-
-**Solution:**
-
-1. Run `php artisan session:table`
-1. Run `php artisan migrate`
-1. Clear sessions: `php artisan cache:clear`
-1. Verify `SESSION_DRIVER=database` in `.env`
-
-### Permission Errors (Linux/Mac)
-
-**Problem:** Permission denied errors
-
-**Solution:**
-
-```bash
-chmod -R 775 storage bootstrap/cache
-chown -R www-data:www-data storage bootstrap/cache
-```
-
------
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks. Here are some resources:
-
-- [Laravel Documentation](https://laravel.com/docs) - Official documentation
-- [Laravel Learn](https://laravel.com/learn) - Guided learning path
-- [Laracasts](https://laracasts.com) - Video tutorials
-- [Laravel News](https://laravel-news.com) - Community news and packages
-
------
-
-## Project Statistics
-
-- **Total Files:** 100+
-- **PHP Controllers:** 15+
-- **Eloquent Models:** 12
-- **Database Tables:** 12
-- **Routes:** 50+
-- **Blade Templates:** 30+
-- **Migrations:** 20+
-- **Approximate Lines of Code:** 6,000+
-
------
-
-## Learning Outcomes
-
-This project demonstrates proficiency in:
-
-- Full-stack web development with Laravel framework
-- Database design and normalization (3NF)
-- MVC architectural pattern implementation
-- RESTful routing and HTTP request handling
-- Authentication and authorization systems
-- Frontend frameworks (Tailwind CSS, Alpine.js)
-- Modern build tools (Vite, Composer, NPM)
-- Security best practices in web applications
-- Git version control and project management
-
------
+The thesis proposes better layouts for small screens, layered character customization, shared quests, seasonal leaderboards and progress summaries.
 
 ## License
 
 This project is developed for educational purposes as a Final Year Project. The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
------
-
-## Author
-
-**Angelo Sugali Eddie**
-
-- GitHub: [@Phozen](https://github.com/Phozen)
-- Project Repository: <https://github.com/Phozen/questify>
 
 -----
 
@@ -509,13 +118,3 @@ This project is developed for educational purposes as a Final Year Project. The 
 - [Alpine.js](https://alpinejs.dev) - Lightweight JavaScript framework
 - [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) - Retro pixel font for game aesthetic
 - [XAMPP](https://www.apachefriends.org) - Local development environment
-
------
-
-<div align="center">
-
-**Made with ❤️ for productivity and gaming**
-
-⭐ Star this repository if you find it helpful!
-
-</div>
